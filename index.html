@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#0d1b4c,#1d4ed8);
+    overflow:hidden;
+    color:white;
+}
+
+.page{
+    width:100%;
+    height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+    position:relative;
+    animation:fade 0.7s ease;
+}
+
+.active{
+    display:flex;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(10px);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    max-width:800px;
+    width:100%;
+    box-shadow:0 10px 40px rgba(0,0,0,0.3);
+}
+
+h1,h2{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    margin-top:20px;
+    outline:none;
+    font-size:16px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 28px;
+    border:none;
+    border-radius:15px;
+    background:white;
+    color:#1d4ed8;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.back-btn{
+    position:absolute;
+    top:20px;
+    left:20px;
+    background:white;
+    color:#1d4ed8;
+    border:none;
+    border-radius:12px;
+    padding:10px 18px;
+    cursor:pointer;
+}
+
+.note-paper{
+    background:#fff8dc;
+    color:#222;
+    padding:35px;
+    border-radius:20px;
+    width:90%;
+    max-width:850px;
+    min-height:350px;
+    font-family:'Caveat',cursive;
+    font-size:30px;
+    line-height:1.6;
+    overflow-y:auto;
+    animation:paperOpen 1s ease;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+@keyframes paperOpen{
+    from{
+        transform:scaleY(0);
+        opacity:0;
+    }
+    to{
+        transform:scaleY(1);
+        opacity:1;
+    }
+}
+
+.pigeon{
+    font-size:120px;
+    animation:fly 4s linear forwards;
+}
+
+@keyframes fly{
+    0%{
+        transform:translate(-600px,-200px);
+    }
+    100%{
+        transform:translate(0px,120px);
+    }
+}
+
+.paper-icon{
+    font-size:90px;
+    margin-top:20px;
+    animation:glow 1s infinite alternate;
+    cursor:pointer;
+}
+
+@keyframes glow{
+    from{
+        transform:scale(1);
+        filter:drop-shadow(0 0 5px white);
+    }
+    to{
+        transform:scale(1.08);
+        filter:drop-shadow(0 0 20px white);
+    }
+}
+
+.arrow-btn{
+    position:absolute;
+    right:30px;
+    bottom:30px;
+    text-align:center;
+}
+
+.arrow{
+    font-size:45px;
+    cursor:pointer;
+}
+
+.choice-container{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.choice-card{
+    width:260px;
+    min-height:170px;
+    background:rgba(255,255,255,0.15);
+    border:3px solid transparent;
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:22px;
+    font-weight:600;
+}
+
+.choice-card:hover{
+    transform:translateY(-5px);
+}
+
+.selected{
+    border:3px solid white;
+    background:rgba(255,255,255,0.25);
+}
+
+.final-message{
+    margin-top:30px;
+    font-size:24px;
+    text-align:center;
+    max-width:700px;
+    line-height:1.6;
+}
+
+@media(max-width:768px){
+
+    .card{
+        padding:25px;
+    }
+
+    .note-paper{
+        font-size:22px;
+        min-height:300px;
+    }
+
+    .choice-card{
+        width:100%;
+    }
+
+    .pigeon{
+        font-size:90px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+<button class="back-btn" onclick="closeSite()">⬅ Go Back</button>
+
+<div class="card">
+
+<h1>🤔</h1>
+
+<h2>What's your relation with the website's creator?</h2>
+
+<input type="text" id="relationInput" placeholder="Type here...">
+
+<button onclick="checkRelation()">Enter</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+
+<button class="back-btn" onclick="goBack(1)">⬅ Go Back</button>
+
+<div class="card">
+
+<h1>Welcome...</h1>
+
+<p style="font-size:22px; line-height:1.8;">
+Thanks that you opened this and wanted to say sorry to you.
+</p>
+
+<button onclick="nextPage(3)">Next</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" id="page3">
+
+<button class="back-btn" onclick="goBack(2)">⬅ Go Back</button>
+
+<div class="pigeon">🕊️</div>
+
+<div class="paper-icon" onclick="nextPage(4)">📜</div>
+
+<p style="margin-top:20px; font-size:20px;">
+Want to know what's inside the paper? Click and check.
+</p>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="page" id="page4">
+
+<button class="back-btn" onclick="goBack(3)">⬅ Go Back</button>
+
+<div class="note-paper">
+
+hlooo<br><br>
+
+Hn Janta hon I hurt you so much yesterday.....  
+Apki nzr me Meri shyd Kuch na kuch izzat thi usy khrb kr diya....  
+Apka koi nuqsan nhi kiya nuqsan tu APNA hi Kiya mainy ye tu main janta hon......<br><br>
+
+Kl Kuch alfaz mainy aisy bole Jo teer ki trhn lge honge ye ab main admit krta hon ....  
+But still Mafi ka haqdar to har koi hota hai......<br><br>
+
+Meri wajha sy kl apko pora din had sy ziada Sr drd raha.....  
+Mainy tb bhi apko zaleel Kiya.....  
+Ye sb main manta hon sb ka sb ..<br><br>
+
+but abhi bhi Mafi Chahta main hi wahi hon Jo apko har bar is qadar hurt krky pouchta hon yar why you are changed.....  
+Khud wo sb krta hon Jo hurt kre phr ajata hon ye pouchne any problem in your life ?
+
+</div>
+
+<div class="arrow-btn">
+
+<div class="arrow" onclick="nextPage(5)">➡️</div>
+
+<p>There is more for you</p>
+
+</div>
+
+</div>
+
+<!-- PAGE 5 -->
+
+<div class="page" id="page5">
+
+<button class="back-btn" onclick="goBack(4)">⬅ Go Back</button>
+
+<div class="note-paper">
+
+Ab gltiyan tu har insan sy hoti Hain hr insan sy hi shyd pr main wo insan hon na shyd Jo ...<br><br>
+
+Areee shyd Kya main wo insan hon jis sy aik hi trhn ki gltiyan hr bar hoti Hain ik...<br><br>
+
+Nhi set kr pa raha khud ko sahi andaz me nhi kr pa raha khud a behavior change ya shyd krna nhi cah raha...<br><br>
+
+But now still I want your forgiveness.
+
+</div>
+
+<button onclick="nextPage(6)">Next</button>
+
+</div>
+
+<!-- PAGE 6 -->
+
+<div class="page" id="page6">
+
+<button class="back-btn" onclick="goBack(5)">⬅ Go Back</button>
+
+<h1 style="margin-bottom:40px;">Your Choice</h1>
+
+<div class="choice-container">
+
+<div class="choice-card" id="forgiveCard" onclick="selectChoice('forgive')">
+Want to forgive
+</div>
+
+<div class="choice-card" id="moveCard" onclick="selectChoice('move')">
+Want to move on
+</div>
+
+</div>
+
+<div class="final-message" id="finalMessage"></div>
+
+<button id="okayBtn" style="display:none;" onclick="closeSite()">Okay</button>
+
+</div>
+
+<script>
+
+function nextPage(page){
+    document.querySelectorAll('.page').forEach(p=>{
+        p.classList.remove('active');
+    });
+
+    document.getElementById('page'+page).classList.add('active');
+}
+
+function goBack(page){
+    nextPage(page);
+}
+
+function checkRelation(){
+
+    let value=document.getElementById('relationInput').value.toLowerCase().trim();
+
+    if(
+        value==="sister" ||
+        value==="wife" ||
+        value==="i am the creator"
+    ){
+        nextPage(2);
+    }
+    else{
+        alert("Only allowed people can open this website.");
+    }
+
+}
+
+function selectChoice(choice){
+
+    let forgive=document.getElementById('forgiveCard');
+    let move=document.getElementById('moveCard');
+    let msg=document.getElementById('finalMessage');
+    let okay=document.getElementById('okayBtn');
+
+    forgive.classList.remove('selected');
+    move.classList.remove('selected');
+
+    if(choice==="forgive"){
+
+        forgive.classList.add('selected');
+
+        msg.innerHTML=
+        "Thank you so much for that ❤️";
+
+    }
+
+    else{
+
+        move.classList.add('selected');
+
+        msg.innerHTML=
+        "Sorry for hurting you.<br><br>Take your time and if you want then please forgive me.";
+
+    }
+
+    okay.style.display="inline-block";
+
+}
+
+function closeSite(){
+
+    window.close();
+
+    document.body.innerHTML=
+    `
+    <div style="
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:linear-gradient(135deg,#0d1b4c,#1d4ed8);
+    color:white;
+    font-family:Poppins;
+    text-align:center;
+    padding:20px;
+    ">
+    <h1>Website Closed 💙</h1>
+    <p style="margin-top:15px;font-size:20px;">
+    Thank you for visiting.
+    </p>
+    </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>
